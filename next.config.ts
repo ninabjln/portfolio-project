@@ -1,12 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+
+  trailingSlash: true,
+
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+
+  compiler: {
+    styledComponents: true,
+  },
+
   turbopack: {
     rules: {
       "*.css": {
