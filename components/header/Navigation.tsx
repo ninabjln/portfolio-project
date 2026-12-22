@@ -1,10 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import { useMedia } from "react-use";
 // import Link from "next/link";
 import MenuButton from "./nav-button";
-
+import { usePathname } from "next/navigation";
 import { IoClose } from "react-icons/io5";
 import { FiMenu } from "react-icons/fi";
 
@@ -45,10 +45,23 @@ const routes = [
   },
 ];
 
-const Navigation = () => {
+const NavigationContent = () => {
+  const menuRef = useRef<HTMLDivElement>(null);
   const isMobile = useMedia("(max-width: 1024px)", false);
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsProjectsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+  }, []);
+
 
   if (isMobile) {
     return (
@@ -119,12 +132,15 @@ const Navigation = () => {
         <div className="mx-8 relative" key={route.href}>
           {route.children ? (
             <>
-              <div onClick={() => setIsProjectsOpen(!isProjectsOpen)}>
+              <div
+                onClick={() => setIsProjectsOpen(!isProjectsOpen)}
+              >
                 <MenuButton href={route.href} label={route.label} />
               </div>
 
               {isProjectsOpen && (
-                <div className="absolute w-max left-0 mt-6 top-full z-50 flex flex-col items-start ">
+                <div key={route.href}
+                ref={route.children ? menuRef : null}  className="absolute w-max left-0 pt-6 px-4 mx-6 top-full z-50 flex flex-col bg-background/65 backdrop-blur-lg shadow-[6px_6px_6px_rgba(0,0,0,0.25)] items-start ">
                   {route.children.map((child) => (
                     <MenuButton
                       key={child.href}
@@ -144,4 +160,8 @@ const Navigation = () => {
   );
 };
 
-export default Navigation;
+export const Navigation = () => {
+  const pathname = usePathname();
+
+  return <NavigationContent key={pathname} />;
+};
