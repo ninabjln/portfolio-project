@@ -113,8 +113,8 @@ export function SocialButtons() {
         icon={<FaAt />}
         iconColor="#f5efc6"
         backgroundColor="#4d0e12"
-        size={45}
-        iconSize={24}
+        size={40}
+        iconSize={22}
         onClick={() => window.location.href = "mailto:ninabjln@gmail.com"}
       />
 
@@ -122,8 +122,8 @@ export function SocialButtons() {
         icon={<FaGithub />}
         iconColor="#f5efc6"
         backgroundColor="#252525"
-        size={45}
-        iconSize={24}
+        size={40}
+        iconSize={22}
         onClick={() => window.open("https://github.com/ninabjln", "_blank")}
       />
 
@@ -131,8 +131,8 @@ export function SocialButtons() {
         icon={<FaTelegramPlane />}
         iconColor="#f5efc6"
         backgroundColor="#24A1DE"
-        size={45}
-        iconSize={24}
+        size={40}
+        iconSize={22}
         onClick={() => window.open("https://t.me/NinaBjln", "_blank")}
       />
     </div>

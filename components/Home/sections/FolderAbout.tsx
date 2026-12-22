@@ -11,7 +11,7 @@ const FolderAbout = () => {
         style={{ clipPath: "polygon(0 0, 90% 0, 100% 100%, 0 100%)" }}
       >
         <div className="absolute h-8 py-2 px-4 flex w-full">
-          <p className="text-background font-roboto-slab text-[14px]  pr-10">
+          <p className="text-background font-roboto-slab text-[14px] pr-3">
             01
           </p>
           <p className="text-background font-roboto-slab text-[14px]">

@@ -5,7 +5,7 @@ const GetInTouch = () => {
   return (
     <StyledWrapper>
       <div className="animation">
-        <h1 className='font-roboto-slab text-primary sm:text-[22px] text-2xl font-semibold'>Get In Touch? --&#62; </h1>
+        <h1 className='font-roboto-slab text-primary text-[18px] lg:text-2xl font-semibold'>Get In Touch? --&#62; </h1>
       </div>
     </StyledWrapper>
   );

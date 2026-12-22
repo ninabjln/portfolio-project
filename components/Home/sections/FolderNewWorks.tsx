@@ -11,13 +11,13 @@ const FolderNewWorks = () => {
         style={{ clipPath: "polygon(0 0, 90% 0, 100% 100%, 0 100%)" }}
       >
         <div className="absolute h-8 py-2 px-4 flex w-full">
-          <p className="text-light font-roboto-slab text-[14px]  pr-10">02</p>
-          <p className="text-light font-roboto-slab text-[14px]">whatIDo?</p>
+          <p className="text-light font-roboto-slab text-[14px]  pr-3">02</p>
+          <p className="text-light font-roboto-slab text-[14px]">whatIKnow?</p>
         </div>
       </div>
       <div className="bg-[#4a2e27] flex flex-col p-6 md:p-12 min-h-[450]">
         <h2 className="text-lg font-semibold text-background font-montserrat mb-6">
-          &#40; What I do &#41;
+          &#40; What I Know? &#41;
         </h2>
 
         <p className="text-light text-[14px] font-montserrat font-light">
