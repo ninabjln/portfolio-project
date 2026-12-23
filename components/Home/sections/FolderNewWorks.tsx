@@ -38,7 +38,7 @@ const FolderNewWorks = () => {
   ) : (
     <div className="w-full sticky top-0 z-10 -mt-10">
       <div
-        className="relative h-10 w-70 bg-[#4a2e27] flex border-2 border-[#4a2e27] rounded-t-md ml-124 items-center justify-start"
+        className="relative h-10 w-70 bg-[#4a2e27] flex border-2 border-[#4a2e27] rounded-t-md ml-128 items-center justify-start"
         style={{ clipPath: "polygon(0 0, 90% 0, 100% 100%, 0 100%)" }}
       >
         <div className="absolute h-10 py-2 px-4 flex w-full">
@@ -46,7 +46,7 @@ const FolderNewWorks = () => {
           <p className="text-light font-roboto-slab text-[16px]">whatIDo?</p>
         </div>
       </div>
-      <div className="bg-[#4a2e27] flex flex-col p-14 items-start pl-60 min-h-[450]">
+      <div className="bg-[#4a2e27] flex flex-col p-14 items-start pl-140 min-h-[450]">
         <h2 className="text-xl font-semibold text-background font-montserrat mb-10">
           &#40; What I do &#41;
         </h2>

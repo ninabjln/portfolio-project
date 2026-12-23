@@ -18,7 +18,7 @@ const FolderMyTechStack = () => {
           </p>
         </div>
       </div>
-      <div className="bg-[#a5bcd6] flex flex-col min-h-150 md:min-h-137.5 w-full min-w-0">
+      <div className="bg-[#a5bcd6] flex flex-col min-h-150 md:min-h-124 w-full min-w-0">
         <div className="bg-[#a5bcd6] flex flex-col p-6 md:p-12">
           <h2 className="text-lg font-semibold text-secondary font-montserrat mb-6">
             &#40; My tech Stack &#41;
@@ -41,7 +41,7 @@ const FolderMyTechStack = () => {
             <span className="text-lg"> &#125;</span>
           </p>
         </div>
-        <div className="my-4 md:my-2">
+        <div className="-mt-1">
         <HorizontalScrollingIcons/>
       </div>
       </div>
@@ -50,7 +50,7 @@ const FolderMyTechStack = () => {
   ) : (
     <div className="w-full sticky top-0 z-10 -mt-10">
       <div
-        className="relative h-10 w-70 bg-[#a5bcd6] flex border-2 border-[#a5bcd6] rounded-t-md ml-62 items-center justify-start"
+        className="relative h-10 w-70 bg-[#a5bcd6] flex border-2 border-[#a5bcd6] rounded-t-md ml-64 items-center justify-start"
         style={{ clipPath: "polygon(0 0, 90% 0, 100% 100%, 0 100%)" }}
       >
         <div className="absolute h-10 py-2 px-4 flex w-full">

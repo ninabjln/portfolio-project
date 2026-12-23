@@ -96,3 +96,12 @@
   --color-light: #cfcfcf;
 }
 
+/* @theme {
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-roboto-slab: "Roboto Slab", serif;
+  --color-background: #252525;
+  --color-primary: #F0EADF;
+  --color-secondary: #C49A55;
+  --color-muted: #A65F43;
+  --color-light: #777568;
+} */
