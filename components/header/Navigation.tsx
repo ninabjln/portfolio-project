@@ -46,6 +46,7 @@ const routes = [
 ];
 
 const NavigationContent = () => {
+  const mobileMenuRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const isMobile = useMedia("(max-width: 1024px)", false);
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
@@ -58,20 +59,39 @@ const NavigationContent = () => {
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
+  useEffect(() => {
+    if (!isMobile || !isMenuOpen) return;
+
+    const handleMobileClickOutside = (event: MouseEvent) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsMenuOpen(false);
+        setIsProjectsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleMobileClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleMobileClickOutside);
+    };
+  }, [isMobile, isMenuOpen]);
 
   if (isMobile) {
     return (
       <nav
-        className={`w-1/2 
-      relative flex flex-col 
-         p-4 lg:p-12
-    
-      ${isMenuOpen ? "" : "bg-transparent"}
-      `}
+        ref={mobileMenuRef}
+        className={`w-1/2
+    relative flex flex-col
+    p-4 lg:p-12
+    ${isMenuOpen ? "" : "bg-transparent"}
+  `}
       >
         <div
           className="relative z-[60] cursor-pointer"
@@ -132,15 +152,16 @@ const NavigationContent = () => {
         <div className="mx-8 relative" key={route.href}>
           {route.children ? (
             <>
-              <div
-                onClick={() => setIsProjectsOpen(!isProjectsOpen)}
-              >
+              <div onClick={() => setIsProjectsOpen(!isProjectsOpen)}>
                 <MenuButton href={route.href} label={route.label} />
               </div>
 
               {isProjectsOpen && (
-                <div key={route.href}
-                ref={route.children ? menuRef : null}  className="absolute w-max left-0 pt-6 px-4 mx-6 top-full z-50 flex flex-col bg-background/65 backdrop-blur-lg shadow-[6px_6px_6px_rgba(0,0,0,0.25)] items-start ">
+                <div
+                  key={route.href}
+                  ref={route.children ? menuRef : null}
+                  className="absolute w-max left-0 pt-6 px-4 mx-6 top-full z-50 flex flex-col bg-background/65 backdrop-blur-lg shadow-[6px_6px_6px_rgba(0,0,0,0.25)] items-start "
+                >
                   {route.children.map((child) => (
                     <MenuButton
                       key={child.href}

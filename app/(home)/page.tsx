@@ -1,8 +1,8 @@
 import Footer from "@/components/footer/Footer";
 import KeyboardKeys from "@/components/Home/Keyboared";
-import FolderNewWorks from "@/components/Home/sections/FolderNewWorks";
 import FolderMyTechStack from "@/components/Home/sections/FolderMyTechStack";
 import FolderAboutMe from "@/components/Home/sections/FolderAboutMe";
+import FolderTheArtSide from "@/components/Home/sections/FolderTheArtSide";
 // import React from "react";
 
 const Home = () => {
@@ -23,9 +23,8 @@ const Home = () => {
       <div className="relative">
         <FolderAboutMe/>
         <FolderMyTechStack />
-        <FolderNewWorks />
+        <FolderTheArtSide/>
       </div>
-      <Footer />
     </main>
   );
 };

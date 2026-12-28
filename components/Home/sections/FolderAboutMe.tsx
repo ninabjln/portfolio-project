@@ -44,7 +44,7 @@ const FolderAboutMe = () => {
         </div>
         <div className="mt-4 mb-30 mx-6 md:my-12">
           <Image
-            src="/me-profile/me-ochor-bg.png"
+            src="/me-profile/me-ochor-bg.webp"
             alt="profile"
             width={300}
             height={300}
@@ -88,7 +88,7 @@ const FolderAboutMe = () => {
         <div>
             <Image
               className="pt-14"
-            src="/me-profile/me-ochor-bg.png"
+            src="/me-profile/me-ochor-bg.webp"
             alt="profile"
             width={300}
             height={300}
