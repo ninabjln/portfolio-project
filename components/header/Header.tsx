@@ -4,7 +4,7 @@ import Logo from "./Logo";
 
 const Header = () => {
   return (
-    <header className="flex w-full justify-between">
+    <header className="flex w-full justify-between  border-b">
       <Navigation />
       <Logo />
     </header>

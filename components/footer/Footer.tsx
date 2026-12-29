@@ -10,7 +10,7 @@ const Footer = () => {
   const isMobile = useMedia("(max-width: 1024px)", false);
   if (isMobile) {
     return (
-      <div className="max-h-60 flex flex-col justify-center items-center">
+      <div className="max-h-60 flex flex-col justify-center items-center border-t">
         <div className="flex flex-col items-center justify-center gap-1 lg:gap-80  relative z-10 my-8">
           <div className="mb-4">
             <GetInTouch />
